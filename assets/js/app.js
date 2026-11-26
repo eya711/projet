@@ -1,15 +1,15 @@
 
-// Récupérer les données enregistrées
+
 function getData(type) {
     return JSON.parse(localStorage.getItem(type)) || [];
 }
 
-// Enregistrer les données
+
 function saveData(type, data) {
     localStorage.setItem(type, JSON.stringify(data));
 }
 
-// Afficher les données
+
 function displayData(type) {
     const list = document.getElementById(type + "List");
 
@@ -27,7 +27,7 @@ function displayData(type) {
     });
 }
 
-// Gérer les formulaires
+
 document.querySelectorAll("[data-form]").forEach(function(form) {
 
     const type = form.dataset.form;
@@ -37,11 +37,11 @@ document.querySelectorAll("[data-form]").forEach(function(form) {
 
         event.preventDefault();
 
-        // Récupérer les informations
+        
         const formData = new FormData(form);
         const newItem = Object.fromEntries(formData.entries());
 
-        // Vérifier les champs
+   
         if (!form.checkValidity()) {
             form.reportValidity();
             return;
@@ -49,7 +49,7 @@ document.querySelectorAll("[data-form]").forEach(function(form) {
 
         const data = getData(type);
 
-        // Vérifier les identifiants des moniteurs
+     
         if (type === "moniteurs") {
             const existe = data.some(function(item) {
                 return item.identifiant === newItem.identifiant;
@@ -63,29 +63,27 @@ document.querySelectorAll("[data-form]").forEach(function(form) {
             }
         }
 
-        // Ajouter les données
+      
         data.push(newItem);
 
-        // Sauvegarder
+ 
         saveData(type, data);
 
-        // Afficher le résultat
+        
         displayData(type);
 
         message.textContent = "Ajout effectué avec succès !";
         message.style.color = "green";
 
-        // Vider le formulaire
         form.reset();
     });
 
-    // Effacer le message lors de l'annulation
+    
     form.addEventListener("reset", function() {
         if (message) {
             message.textContent = "";
         }
     });
 
-    // Afficher les anciennes données
     displayData(type);
 });

@@ -1,5 +1,4 @@
 
-/* Général */
 * {
     box-sizing: border-box;
 }
@@ -9,7 +8,7 @@ body { background-color: pink;
     font-family: Arial, sans-serif;
 }
 
-/* Disposition Figure 1 */
+
 body {
     display: grid;
     grid-template-columns: 25% 75%;
@@ -18,7 +17,7 @@ body {
     min-height: 95vh;
 }
 
-/* Zone 1 */
+
 .header {
     grid-column: 1 / 3;
     border: 2px solid rgb(248, 143, 234);
@@ -28,7 +27,7 @@ body {
     position: relative;
 }
 
-/* Titre */
+
 .header h1 {
     background-color: rgb(228, 172, 221);
     color: white;
@@ -44,7 +43,7 @@ body {
     width: 100%;
 }
 
-/* Feu tricolore */
+
 .traffic-light {
     position: absolute;
     right: 20px;
@@ -157,7 +156,7 @@ body {
     text-align: center;
 }
 
-/* Formulaires */
+
 .form-container {
     width: 90%;
     max-width: 600px;
@@ -213,7 +212,7 @@ button:hover {
     margin: 8px;
 }
 
-/* Petits écrans */
+
 @media (max-width: 650px) {
     body {
         grid-template-columns: 1fr;
@@ -241,9 +240,6 @@ body.home {
     min-height: 95vh;
 }
 
-/* ===== CORRECTION RESPONSIVE ===== */
-
-/* Pages Moniteur, Apprenant et Séances */
 body:not(.home) {
     display: block;
     min-height: 100vh;
@@ -332,7 +328,7 @@ body.home {
     min-height: 600px;
 }
 
-/* Téléphones et petits écrans */
+
 @media (max-width: 650px) {
 
     body.home {
